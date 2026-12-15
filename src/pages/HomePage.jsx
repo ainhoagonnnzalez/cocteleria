@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/SplitText";
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import MidnightScript from "../components/MidnightScript";
+import DecadesSection from "../components/DecadesSection";
 import "./HomePage.css";
 
 gsap.registerPlugin(useGSAP, SplitText, DrawSVGPlugin);
@@ -18,40 +19,25 @@ function HomePage() {
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
-      // 1. La foto se enciende (antes 2.6s, ahora 1.8s)
       tl.fromTo(
         ".hero-bg",
         { scale: 1.2, filter: "brightness(0.1)" },
         { scale: 1.05, filter: "brightness(1)", duration: 1.8, ease: "power2.out" }
       )
         .from(".hero-kicker", { opacity: 0, y: 10, duration: 0.5 }, "-=1.2")
-
-        // 2. La pluma dibuja cada letra (antes 0.6s por letra y 0.35s entre letras)
         .from(
           ".script-letter",
-          {
-            drawSVG: "0%",
-            duration: 0.4,
-            stagger: 0.18,
-            ease: "power1.inOut",
-          },
+          { drawSVG: "0%", duration: 0.4, stagger: 0.18, ease: "power1.inOut" },
           "-=0.9"
         )
-
-        // 3. La tinta rellena las letras (antes 0.8s)
         .to(".script-letter", { fill: "#f1e8dc", duration: 0.5, ease: "power2.out" }, "-=0.2")
-
-        // 4. "LOUNGE" sube letra a letra
         .from(
           loungeSplit.chars,
           { yPercent: 110, duration: 0.8, stagger: 0.05, ease: "power4.out" },
           "-=0.4"
         )
-
-        // 5. Las etiquetas de los lados
         .from(".hero-label", { opacity: 0, y: 20, duration: 0.5, stagger: 0.1 }, "-=0.4");
 
-      // 6. Movimiento con el ratón
       const frame = heroRef.current.querySelector(".hero-frame");
       const fondoX = gsap.quickTo(".hero-bg", "x", { duration: 1.2, ease: "power3" });
       const fondoY = gsap.quickTo(".hero-bg", "y", { duration: 1.2, ease: "power3" });
@@ -69,27 +55,32 @@ function HomePage() {
   );
 
   return (
-    <section className="hero" ref={heroRef}>
-      <div className="hero-frame">
-        <div className="hero-bg" aria-hidden="true"></div>
-        <div className="hero-overlay" aria-hidden="true"></div>
+    <>
+      <section className="hero" ref={heroRef}>
+        <div className="hero-frame">
+          <div className="hero-bg" aria-hidden="true"></div>
+          <div className="hero-overlay" aria-hidden="true"></div>
 
-        <div className="hero-center">
-          <p className="hero-kicker">The · Cocktail Bar</p>
-          <h1 className="hero-title">
-            <MidnightScript className="hero-script" />
-            <span className="hero-lounge">Lounge</span>
-          </h1>
+          <div className="hero-center">
+            <p className="hero-kicker">The · Cocktail Bar</p>
+            <h1 className="hero-title">
+              <MidnightScript className="hero-script" />
+              <span className="hero-lounge">Lounge</span>
+            </h1>
+          </div>
+
+          <Link to="/carta" className="hero-label hero-side hero-side-left">
+            Carta
+          </Link>
+          <Link to="/reservar" className="hero-label hero-side hero-side-right">
+            Reservas
+          </Link>
         </div>
+      </section>
 
-        <Link to="/carta" className="hero-label hero-side hero-side-left">
-          Carta
-        </Link>
-        <Link to="/reservar" className="hero-label hero-side hero-side-right">
-          Reservas
-        </Link>
-      </div>
-    </section>
+      {/* Segunda sección: el viaje por las décadas */}
+      <DecadesSection />
+    </>
   );
 }
 
