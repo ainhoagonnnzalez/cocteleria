@@ -1,0 +1,109 @@
+.footer {
+  background-color: #0b0705; /* un poco más oscuro que el fondo de la web */
+  border-top: 1px solid rgba(201, 163, 91, 0.25);
+  padding: 80px 6vw 32px;
+}
+
+/* Cuatro columnas: la primera (el logo) más ancha */
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  padding-bottom: 56px;
+}
+
+/* ===== Logo ===== */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.footer-the,
+.footer-lounge {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+/* El SVG de "Midnight", ya relleno (aquí no lo animamos) */
+.footer-script {
+  width: 220px;
+  height: auto;
+  overflow: visible;
+  margin: 4px 0;
+}
+
+.footer-script .script-letter {
+  fill: var(--dorado);
+  stroke: none;
+}
+
+.footer-tagline {
+  margin-top: 20px;
+  max-width: 280px;
+  opacity: 0.7;
+}
+
+/* ===== Columnas ===== */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.footer-column p {
+  opacity: 0.8;
+}
+
+.footer-column a {
+  opacity: 0.8;
+  transition: color 0.3s, opacity 0.3s;
+}
+
+.footer-column a:hover {
+  color: var(--dorado);
+  opacity: 1;
+}
+
+.footer-heading {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 8px;
+}
+
+/* ===== Línea final ===== */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(241, 232, 220, 0.1);
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  opacity: 0.5;
+}
+
+/* ===== Tablet: 2 columnas ===== */
+@media (max-width: 900px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ===== Móvil: 1 columna ===== */
+@media (max-width: 600px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
