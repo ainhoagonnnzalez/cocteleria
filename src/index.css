@@ -1,0 +1,43 @@
+/* Fuentes: serif elegante para títulos, caligráfica para detalles y una sans para el texto */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap");
+
+/* Variables de colores y fuentes: así, si cambiamos un color, cambia en toda la web */
+:root {
+  --burdeos: #7a1f2b;
+  --burdeos-oscuro: #4a1119;
+  --crema: #f3ece2;
+  --negro: #151012;
+  --dorado: #c9a35b;
+
+  --fuente-titulos: "Cormorant Garamond", serif;
+  --fuente-script: "Pinyon Script", cursive;
+  --fuente-texto: "Jost", sans-serif;
+}
+
+/* Quitamos márgenes y espacios que el navegador pone por defecto */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--negro);
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--fuente-titulos);
+  font-weight: 500;
+  color: var(--crema);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
