@@ -1,0 +1,102 @@
+/* ===== La portada ocupa toda la pantalla, sin marco ===== */
+.hero {
+  position: relative;
+}
+
+.hero-frame {
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  min-height: 560px;
+}
+
+/* ===== Fondo ===== */
+.hero-bg {
+  position: absolute;
+  inset: -30px;
+  background: url("/images/fondo.jpg") center / cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, transparent 20%),
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* ===== Título central ===== */
+.hero-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 2;
+}
+
+.hero-kicker {
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: clamp(64px, 11vw, 170px);
+  line-height: 0.9;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+/* ===== Etiquetas de los lados ===== */
+.hero-label {
+  position: absolute;
+  z-index: 2;
+  font-family: var(--fuente-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hero-side {
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  letter-spacing: 0.35em;
+  transition: color 0.3s;
+}
+
+.hero-side:hover {
+  color: var(--dorado);
+}
+
+.hero-side-left {
+  left: 8%;
+}
+
+.hero-side-right {
+  right: 8%;
+}
+
+/* ===== Móvil: los laterales bajan al pie de la foto ===== */
+@media (max-width: 800px) {
+  .hero-side {
+    top: auto;
+    bottom: 8%;
+    transform: none;
+  }
+
+  .hero-side-left {
+    left: 10%;
+  }
+
+  .hero-side-right {
+    right: 10%;
+  }
+}

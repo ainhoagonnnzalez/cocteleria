@@ -1,20 +1,16 @@
-/* Fuentes: serif elegante para títulos, caligráfica para detalles y una sans para el texto */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Mono:wght@400;700&family=Jost:wght@300;400;500&display=swap");
 
-/* Variables de colores y fuentes: así, si cambiamos un color, cambia en toda la web */
 :root {
-  --burdeos: #7a1f2b;
-  --burdeos-oscuro: #4a1119;
-  --crema: #f3ece2;
-  --negro: #151012;
+  /* Paleta cálida: madera, ámbar y crema */
+  --fondo: #120c08; /* negro tostado */
+  --crema: #f1e8dc;
   --dorado: #c9a35b;
 
-  --fuente-titulos: "Cormorant Garamond", serif;
-  --fuente-script: "Pinyon Script", cursive;
+  --fuente-display: "Instrument Serif", serif; /* serif fina para los títulos grandes */
+  --fuente-mono: "Space Mono", monospace; /* letra de máquina de escribir para las etiquetas */
   --fuente-texto: "Jost", sans-serif;
 }
 
-/* Quitamos márgenes y espacios que el navegador pone por defecto */
 * {
   margin: 0;
   padding: 0;
@@ -22,7 +18,7 @@
 }
 
 body {
-  background-color: var(--negro);
+  background-color: var(--fondo);
   color: var(--crema);
   font-family: var(--fuente-texto);
   font-weight: 300;
@@ -32,8 +28,8 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--fuente-titulos);
-  font-weight: 500;
+  font-family: var(--fuente-display);
+  font-weight: 400;
   color: var(--crema);
 }
 

@@ -1,0 +1,56 @@
+/* La barra flota ENCIMA de la página, sin fondo propio */
+.navbar {
+  position: absolute; /* se coloca sobre la foto en vez de ocupar su propio espacio */
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; /* por encima de la foto y de los textos */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  background: transparent;
+  color: var(--crema);
+}
+
+.navbar-logo {
+  font-family: var(--fuente-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.navbar-links a.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.navbar-button {
+  border: 1px solid var(--crema);
+  padding: 10px 22px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.navbar-button:hover {
+  background-color: var(--crema);
+  color: var(--fondo);
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+  }
+}
