@@ -1,0 +1,31 @@
+.quote-section {
+  padding: 180px 32px;
+  text-align: center;
+  background-color: var(--fondo);
+}
+
+.quote-mark {
+  display: block;
+  color: var(--dorado);
+  font-size: 12px;
+  margin-bottom: 40px;
+}
+
+.quote-text {
+  max-width: 950px;
+  margin: 0 auto;
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: clamp(32px, 5vw, 64px);
+  line-height: 1.15;
+  color: var(--crema);
+}
+
+.quote-signature {
+  margin-top: 48px;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}

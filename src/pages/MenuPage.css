@@ -1,0 +1,187 @@
+.menu-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 160px 32px 120px;
+}
+
+/* ===== Cabecera ===== */
+.menu-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.menu-title {
+  font-style: italic;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Adorno: línea · rombo · línea */
+.menu-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: var(--dorado);
+}
+
+.menu-ornament span {
+  width: 60px;
+  height: 1px;
+  background-color: var(--dorado);
+}
+
+.menu-ornament i {
+  font-style: normal;
+  font-size: 10px;
+}
+
+.menu-intro {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ===== Pestañas ===== */
+.menu-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 32px;
+  margin-bottom: 56px;
+}
+
+.menu-tab {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--crema);
+  padding: 8px 0;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.menu-tab:hover {
+  opacity: 1;
+}
+
+/* La pestaña activa: dorada y subrayada */
+.menu-tab.active {
+  opacity: 1;
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
+}
+
+.menu-message {
+  text-align: center;
+  opacity: 0.7;
+}
+
+/* ===== Rejilla de fichas ===== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.menu-card {
+  border: 1px solid rgba(201, 163, 91, 0.25);
+  background-color: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+.menu-card:hover {
+  border-color: var(--dorado);
+  transform: translateY(-4px); /* sube un poco al pasar el ratón */
+}
+
+/* ===== Foto ===== */
+.menu-card-photo {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2a1c12 0%, var(--fondo) 80%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.menu-card:hover .menu-card-photo img {
+  transform: scale(1.05);
+}
+
+/* Si no hay foto: el nombre en grande, en dorado y medio transparente */
+.menu-card-placeholder {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 28px;
+  color: var(--dorado);
+  opacity: 0.4;
+  text-align: center;
+  padding: 0 16px;
+}
+
+/* ===== Texto ===== */
+.menu-card-body {
+  padding: 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* ocupa el resto de la ficha: así el precio queda siempre abajo */
+}
+
+.menu-card-name {
+  font-family: var(--fuente-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 10px;
+}
+
+.menu-card-description {
+  font-size: 15px;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.menu-card-price {
+  margin-top: auto; /* empuja el precio al final de la ficha */
+  font-family: var(--fuente-display);
+  font-size: 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(201, 163, 91, 0.25);
+  width: fit-content;
+  min-width: 60px;
+}
+
+/* ===== Tablet: 2 columnas · Móvil: 1 ===== */
+@media (max-width: 1000px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}

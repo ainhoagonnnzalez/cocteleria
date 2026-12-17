@@ -1,0 +1,101 @@
+.bar-section {
+  --alto-copa: clamp(160px, 22vw, 300px); /* altura de la copa más alta */
+  position: relative;
+  padding: 120px 32px 0;
+  min-height: 100vh;
+  overflow: hidden;
+  /* Fondo: un brillo cálido detrás, como las botellas iluminadas */
+  background: radial-gradient(ellipse at 50% 30%, #3a2614 0%, var(--fondo) 65%);
+}
+
+.bar-kicker {
+  text-align: center;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 60px;
+}
+
+/* La fila de copas, apoyadas abajo (sobre la barra) */
+.bar-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(16px, 4vw, 64px);
+  height: calc(var(--alto-copa) + 20px);
+}
+
+.bar-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.bar-glass {
+  width: auto;
+  display: block;
+  filter: brightness(0.3); /* empiezan en penumbra */
+}
+
+/* Texto debajo de la copa, encima del frente de la barra */
+.bar-info {
+  position: absolute;
+  top: calc(100% + 70px);
+  left: 0;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  visibility: hidden; /* solo se ve el de la activa */
+}
+
+.bar-item.active .bar-info {
+  visibility: visible;
+}
+
+.bar-info h3 {
+  font-family: var(--fuente-display);
+  font-size: 28px;
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  max-width: 220px;
+}
+
+.bar-info span {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* La barra: arriba la encimera clara, debajo el frente oscuro */
+.bar-counter {
+  position: relative;
+  z-index: 1;
+  margin: -6px -32px 0; /* ocupa todo el ancho */
+  height: 320px;
+  background:
+    linear-gradient(180deg, #8a7a66 0px, #5e5244 26px, #2a221b 28px, #1a140f 100%);
+  box-shadow: inset 0 30px 40px -20px rgba(0, 0, 0, 0.6);
+}
+
+/* Móvil: copas más pequeñas */
+@media (max-width: 700px) {
+  .bar-section {
+    --alto-copa: 140px;
+  }
+  .bar-info {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 160px;
+    text-align: center;
+  }
+}

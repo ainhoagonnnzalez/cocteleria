@@ -1,0 +1,247 @@
+.reserva-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 160px 32px 120px;
+}
+
+/* ===== Cabecera ===== */
+.reserva-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.reserva-title {
+  font-style: italic;
+  font-size: clamp(48px, 7vw, 96px);
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.reserva-intro {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* ===== Pasos ===== */
+.reserva-step {
+  border: none;
+  border-top: 1px solid rgba(201, 163, 91, 0.3);
+  padding: 32px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.reserva-step legend {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  padding-right: 16px;
+}
+
+/* ===== Paso 1: personas ===== */
+.reserva-personas {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.reserva-personas button {
+  width: 48px;
+  height: 48px;
+  background: none;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  font-size: 20px;
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.reserva-personas button:hover:not(:disabled) {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+.reserva-personas button:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+.reserva-personas span {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 32px;
+  min-width: 160px;
+  text-align: center;
+}
+
+/* ===== Paso 2: calendario a la izquierda, horas a la derecha ===== */
+.reserva-calendario {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.reserva-fecha {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 28px;
+  text-transform: capitalize;
+  margin-bottom: 20px;
+}
+
+.reserva-horas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.reserva-hora {
+  background: transparent;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  padding: 14px 0;
+  font-family: var(--fuente-mono);
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.reserva-hora:hover:not(:disabled) {
+  border-color: var(--dorado);
+}
+
+.reserva-hora.active {
+  background-color: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--fondo);
+}
+
+/* Hora llena: tachada */
+.reserva-hora:disabled {
+  opacity: 0.25;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+/* ===== Paso 3: datos ===== */
+.reserva-row {
+  display: flex;
+  gap: 20px;
+}
+
+.reserva-row label {
+  flex: 1;
+}
+
+.reserva-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.reserva-form input,
+.reserva-form textarea {
+  background-color: transparent;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  padding: 14px 16px;
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.reserva-form input:focus,
+.reserva-form textarea:focus {
+  outline: none;
+  border-color: var(--dorado);
+}
+
+/* ===== Botón principal ===== */
+.reserva-button {
+  align-self: flex-start;
+  background-color: var(--dorado);
+  border: 1px solid var(--dorado);
+  color: var(--fondo);
+  padding: 16px 40px;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.reserva-button:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--dorado);
+}
+
+.reserva-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ===== Mensajes ===== */
+.reserva-message {
+  opacity: 0.6;
+}
+
+.reserva-error {
+  color: #e08a7a;
+  margin-top: 8px;
+}
+
+/* ===== Reserva recibida ===== */
+.reserva-ok {
+  text-align: center;
+  padding-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.reserva-ok-icon {
+  color: var(--dorado);
+}
+
+.reserva-ok h1 {
+  font-style: italic;
+  font-size: clamp(40px, 6vw, 72px);
+  text-transform: uppercase;
+}
+
+.reserva-ok-small {
+  font-size: 14px;
+  opacity: 0.7;
+  max-width: 460px;
+}
+
+.reserva-ok .reserva-button {
+  align-self: center;
+  margin-top: 20px;
+}
+
+/* ===== Móvil: calendario arriba, horas debajo ===== */
+@media (max-width: 760px) {
+  .reserva-calendario {
+    grid-template-columns: 1fr;
+  }
+  .reserva-row {
+    flex-direction: column;
+  }
+}
