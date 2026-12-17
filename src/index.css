@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Space+Mono:wght@400;700&family=Jost:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Imperial+Script&family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Jost:wght@300;400;500&display=swap");
 
 :root {
   /* Paleta cálida: madera, ámbar y crema */
@@ -9,6 +9,8 @@
   --fuente-display: "Instrument Serif", serif; /* serif fina para los títulos grandes */
   --fuente-mono: "Space Mono", monospace; /* letra de máquina de escribir para las etiquetas */
   --fuente-texto: "Jost", sans-serif;
+  --fuente-mano: "Imperial Script", cursive; /* letra escrita a mano */
+  --vino: #3a1016; /* granate oscuro, solo para algunas bandas */
 }
 
 * {

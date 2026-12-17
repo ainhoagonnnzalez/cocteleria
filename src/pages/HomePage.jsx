@@ -7,6 +7,7 @@ import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import MidnightScript from "../components/MidnightScript";
 import BarSection from "../components/BarSection";
 import QuoteSection from "../components/QuoteSection";
+import ReserveSection from "../components/ReserveSection";
 import "./HomePage.css";
 
 gsap.registerPlugin(useGSAP, SplitText, DrawSVGPlugin);
@@ -104,6 +105,8 @@ function HomePage() {
       <QuoteSection />
       {/* Segunda sección: el viaje por las décadas */}
       <BarSection />
+
+      <ReserveSection />
     </>
   );
 }

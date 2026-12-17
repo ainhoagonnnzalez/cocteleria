@@ -4,8 +4,12 @@
   padding: 120px 32px 0;
   min-height: 100vh;
   overflow: hidden;
-  /* Fondo: un brillo cálido detrás, como las botellas iluminadas */
-  background: radial-gradient(ellipse at 50% 30%, #3a2614 0%, var(--fondo) 65%);
+  /* Fondo: el interior del bar muy desenfocado (bokeh) + un velo oscuro encima
+     para que las copas destaquen. Se pintan de arriba abajo: primero el velo, luego la foto. */
+  background:
+    linear-gradient(180deg, rgba(18, 12, 8, 0.85) 0%, rgba(18, 12, 8, 0.45) 45%, rgba(18, 12, 8, 0.9) 100%),
+    url("/images/barra-fondo.jpg") center / cover no-repeat;
+  background-color: var(--fondo);
 }
 
 .bar-kicker {
@@ -41,6 +45,27 @@
   width: auto;
   display: block;
   filter: brightness(0.3); /* empiezan en penumbra */
+}
+
+/* Foco de luz cálida detrás de cada copa: apagado... */
+.bar-item::before {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 340px;
+  height: 130%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(255, 196, 120, 0.35) 0%, rgba(255, 196, 120, 0.08) 45%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none; /* que no moleste al pasar el ratón */
+  z-index: -1; /* detrás de la copa */
+}
+
+/* ...y encendido en la copa activa */
+.bar-item.active::before {
+  opacity: 1;
 }
 
 /* Texto debajo de la copa, encima del frente de la barra */
@@ -83,8 +108,14 @@
   margin: -6px -32px 0; /* ocupa todo el ancho */
   height: 320px;
   background:
-    linear-gradient(180deg, #8a7a66 0px, #5e5244 26px, #2a221b 28px, #1a140f 100%);
-  box-shadow: inset 0 30px 40px -20px rgba(0, 0, 0, 0.6);
+    /* 1. Encimera: brillo en el borde y luego más oscura */
+    linear-gradient(180deg, #b08d5e 0px, #6b4b2c 3px, #4a321d 26px, transparent 26px),
+    /* 2. Sombra bajo el borde de la encimera */
+    linear-gradient(180deg, transparent 26px, rgba(0, 0, 0, 0.7) 28px, transparent 90px),
+    /* 3. Vetas verticales de madera en el frente */
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 2px, transparent 2px, transparent 90px),
+    /* 4. El frente: madera oscura que se funde con el fondo */
+    linear-gradient(180deg, #2b1c12 26px, #170f0a 100%);
 }
 
 /* Móvil: copas más pequeñas */
