@@ -6,6 +6,7 @@ import MenuPage from "./pages/MenuPage";
 import ReservationPage from "./pages/ReservationPage";
 import LoginPage from "./pages/LoginPage";
 import AdminPage from "./pages/AdminPage";
+import PrivateRoute from "./components/PrivateRoute";
 
 function App() {
   return (
@@ -18,7 +19,14 @@ function App() {
           <Route path="/carta" element={<MenuPage />} />
           <Route path="/reservar" element={<ReservationPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          <Route
+            path="/admin"
+            element={
+              <PrivateRoute>
+                <AdminPage />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </main>
 

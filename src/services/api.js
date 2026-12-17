@@ -1,9 +1,17 @@
 import axios from "axios";
 
-// Una "instancia" de axios con la dirección del servidor ya configurada.
-// Así, en vez de escribir la URL completa cada vez, solo ponemos el final: api.get("/api/cocktails")
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL, // viene del .env: http://localhost:5005
+  baseURL: import.meta.env.VITE_API_URL,
+});
+
+// Interceptor: se ejecuta ANTES de cada petición.
+// Si hay un token guardado, lo añade en la cabecera Authorization.
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("midnightToken");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export default api;
