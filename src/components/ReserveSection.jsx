@@ -32,7 +32,15 @@ function ReserveSection() {
         .fromTo(
           ".story-dialogo p",
           { clipPath: "inset(0% 100% 0% 0%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", duration: 1, stagger: 0.6, ease: "power1.inOut" },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 1,
+            stagger: 0.6,
+            ease: "power1.inOut",
+            // Al terminar quitamos el recorte: la letra a mano sobresale de su caja
+            // (el "?" y el "¿") y, si el recorte se queda puesto, se ve cortada
+            clearProps: "clipPath",
+          },
           "-=0.6"
         );
 
