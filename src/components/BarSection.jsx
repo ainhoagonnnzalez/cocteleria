@@ -8,11 +8,11 @@ gsap.registerPlugin(useGSAP);
 // Los cócteles que salen en la barra.
 // "alto" = altura de la copa (1 = la más alta), para que un vaso bajo no parezca gigante
 const DESTACADOS = [
-  { nombre: "Tequila Sunrise", ingredientes: ["Tequila", "Zumo de naranja", "Granadina"], imagen: "/images/cocteles/tequila-sunrise.png", alto: 1 },
-  { nombre: "Midnight Garden", ingredientes: ["Pomelo", "Sirope de romero", "Tónica"], imagen: "/images/cocteles/midnight-garden.png", alto: 0.6 },
-  { nombre: "Espresso Martini", ingredientes: ["Vodka", "Licor de café", "Espresso"], imagen: "/images/cocteles/espresso-martini.png", alto: 0.95 },
-  { nombre: "Rouge 1990", ingredientes: ["Vodka", "Frambuesa", "Agua de rosas", "Lima"], imagen: "/images/cocteles/rouge-1990.png", alto: 0.9 },
-  { nombre: "Midnight Old Fashioned", ingredientes: ["Bourbon", "Arce ahumado", "Bitter de chocolate"], imagen: "/images/cocteles/midnight-old-fashioned.png", alto: 0.5 },
+  { nombre: "Tequila Sunrise", ingredientes: ["Tequila", "Zumo de naranja", "Granadina"], imagen: "/images/barra/tequila-sunrise.png", alto: 1 },
+  { nombre: "Midnight Garden", ingredientes: ["Pomelo", "Sirope de romero", "Tónica"], imagen: "/images/barra/midnight-garden.png", alto: 0.6 },
+  { nombre: "Espresso Martini", ingredientes: ["Vodka", "Licor de café", "Espresso"], imagen: "/images/barra/espresso-martini.png", alto: 0.95 },
+  { nombre: "Rouge 1990", ingredientes: ["Vodka", "Frambuesa", "Agua de rosas", "Lima"], imagen: "/images/barra/rouge-1990.png", alto: 0.9 },
+  { nombre: "Midnight Old Fashioned", ingredientes: ["Bourbon", "Arce ahumado", "Bitter de chocolate"], imagen: "/images/barra/midnight-old-fashioned.png", alto: 0.5 },
 ];
 
 function BarSection() {

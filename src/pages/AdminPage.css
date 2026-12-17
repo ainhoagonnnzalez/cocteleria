@@ -1,0 +1,485 @@
+.admin-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 160px 32px 120px;
+}
+
+/* ===== Cabecera ===== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(201, 163, 91, 0.3);
+  margin-bottom: 40px;
+}
+
+.admin-kicker {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dorado);
+  margin-bottom: 12px;
+}
+
+.admin-title {
+  font-style: italic;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1;
+}
+
+/* Botones secundarios: borde fino, mono, mayúsculas */
+.admin-logout,
+.admin-dia button,
+.admin-acciones button {
+  background: none;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+}
+
+.admin-logout:hover,
+.admin-dia button:hover,
+.admin-acciones button:hover {
+  border-color: var(--dorado);
+  color: var(--dorado);
+}
+
+/* ===== Selector de día ===== */
+.admin-dia {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.admin-fecha {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 28px;
+  min-width: 380px;
+  text-align: center;
+}
+
+.admin-fecha::first-letter {
+  text-transform: uppercase;
+}
+
+.admin-dia .admin-hoy {
+  margin-left: auto;
+}
+
+/* ===== Resumen: 3 cajas ===== */
+.admin-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.admin-resumen div {
+  border: 1px solid rgba(201, 163, 91, 0.3);
+  padding: 20px 24px;
+}
+
+.admin-resumen span {
+  font-family: var(--fuente-display);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--dorado);
+}
+
+.admin-resumen p {
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  margin-top: 8px;
+}
+
+/* ===== Lista de reservas ===== */
+.admin-lista {
+  list-style: none;
+  padding: 0;
+}
+
+.admin-reserva {
+  display: grid;
+  grid-template-columns: 110px 1fr auto auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(241, 232, 220, 0.1);
+}
+
+/* Las canceladas, más apagadas */
+.admin-reserva.cancelada {
+  opacity: 0.4;
+}
+
+.admin-hora {
+  font-family: var(--fuente-mono);
+  font-size: 20px;
+  color: var(--dorado);
+}
+
+.admin-nombre {
+  font-size: 18px;
+}
+
+.admin-nombre span {
+  opacity: 0.6;
+  font-size: 15px;
+}
+
+.admin-contacto {
+  font-size: 14px;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+.admin-notas {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--dorado);
+  margin-top: 6px;
+}
+
+/* Etiqueta de estado */
+.admin-estado {
+  font-family: var(--fuente-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+}
+
+.admin-estado.pendiente {
+  color: #d9b36a;
+}
+
+.admin-estado.confirmada {
+  color: #8fbf8a;
+}
+
+.admin-estado.cancelada {
+  color: #e08a7a;
+}
+
+.admin-acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.admin-acciones .admin-borrar:hover {
+  border-color: #e08a7a;
+  color: #e08a7a;
+}
+
+/* ===== Mensajes ===== */
+.admin-message {
+  opacity: 0.6;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.admin-error {
+  color: #e08a7a;
+  margin-bottom: 20px;
+}
+/* ===== Pestañas del panel ===== */
+.admin-tabs {
+  display: flex;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.admin-tabs button {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--crema);
+  padding: 8px 0;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0.6;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition:
+    opacity 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+
+.admin-tabs button:hover {
+  opacity: 1;
+}
+
+.admin-tabs button.active {
+  opacity: 1;
+  color: var(--dorado);
+  border-bottom-color: var(--dorado);
+}
+
+/* El circulito con el número de pendientes */
+.admin-badge {
+  background-color: var(--dorado);
+  color: var(--fondo);
+  font-size: 11px;
+  letter-spacing: 0;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+/* Fecha corta en la vista de pendientes (se puede pulsar para ir a ese día) */
+.admin-fecha-corta {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 4px;
+  color: var(--crema);
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-fecha-corta:hover {
+  opacity: 1;
+  color: var(--dorado);
+}
+
+/* ===== Tablet / móvil ===== */
+@media (max-width: 860px) {
+  .admin-reserva {
+    grid-template-columns: 60px 1fr;
+  }
+  .admin-estado,
+  .admin-acciones {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .admin-fecha {
+    min-width: 0;
+    font-size: 22px;
+  }
+}
+
+/* =========================================================
+   SECCIONES DEL PANEL (Reservas · Carta)
+   ========================================================= */
+.admin-secciones {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.admin-secciones button {
+  background: none;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  padding: 12px 28px;
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.admin-secciones button:hover {
+  border-color: var(--dorado);
+}
+
+/* La sección activa: rellena en dorado */
+.admin-secciones button.active {
+  background-color: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--fondo);
+}
+
+/* Botón principal del panel */
+.admin-boton {
+  background-color: var(--dorado);
+  border: 1px solid var(--dorado);
+  color: var(--fondo);
+  padding: 12px 24px;
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.admin-boton:hover,
+.admin-boton.secundario {
+  background-color: transparent;
+  color: var(--dorado);
+}
+
+.admin-boton.secundario:hover {
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+/* =========================================================
+   CARTA
+   ========================================================= */
+.carta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.carta-total {
+  font-family: var(--fuente-mono);
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+/* ----- Formulario ----- */
+.carta-form {
+  border: 1px solid rgba(201, 163, 91, 0.4);
+  padding: 28px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.carta-form-titulo {
+  font-family: var(--fuente-display);
+  font-style: italic;
+  font-size: 28px;
+}
+
+.carta-form-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 16px;
+}
+
+.carta-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--fuente-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.carta-form input,
+.carta-form select,
+.carta-form textarea {
+  background-color: transparent;
+  border: 1px solid rgba(241, 232, 220, 0.25);
+  color: var(--crema);
+  padding: 12px 14px;
+  font-family: var(--fuente-texto);
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.carta-form input:focus,
+.carta-form select:focus,
+.carta-form textarea:focus {
+  outline: none;
+  border-color: var(--dorado);
+}
+
+.carta-form select option {
+  background-color: var(--fondo);
+}
+
+/* El checkbox en línea con su texto */
+.carta-form .carta-check {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.carta-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--dorado);
+}
+
+.carta-form-botones {
+  display: flex;
+  gap: 12px;
+}
+
+/* ----- Lista ----- */
+.carta-fila {
+  display: grid;
+  grid-template-columns: 56px 1fr auto auto; /* foto · nombre · precio · botones */
+  align-items: center;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(241, 232, 220, 0.1);
+}
+
+/* Los ocultos, apagados */
+.carta-fila.oculto {
+  opacity: 0.4;
+}
+
+.carta-foto {
+  width: 56px;
+  height: 56px;
+  background: radial-gradient(circle, #2a1c12 0%, var(--fondo) 80%);
+}
+
+.carta-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carta-precio {
+  font-family: var(--fuente-display);
+  font-size: 22px;
+}
+
+@media (max-width: 860px) {
+  .carta-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .carta-fila {
+    grid-template-columns: 56px 1fr auto;
+  }
+  .carta-fila .admin-acciones {
+    grid-column: 2 / -1;
+  }
+}
